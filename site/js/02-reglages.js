@@ -4,15 +4,15 @@ const radiusSelect = document.getElementById('radiusSelect');
 const densitySelect = document.getElementById('densitySelect');
 const customColor = document.getElementById('customColor');
 
-const defaultSettings = {theme:'light',accent:'#3478F6',radius:'16px',density:'comfortable',preset:'apple'};
+const defaultSettings = {theme:'dark',accent:'#0A84FF',radius:'16px',density:'comfortable',preset:'apple'};
 const presets = {
   night:   {theme:'dark',accent:'#8B5CF6',radius:'16px',density:'comfortable'},
   minimal: {theme:'light',accent:'#5B6472',radius:'8px',density:'compact'},
-  apple:   {theme:'system',accent:'#3478F6',radius:'16px',density:'comfortable'},
+  apple:   {theme:'dark',accent:'#0A84FF',radius:'16px',density:'comfortable'},
   school:  {theme:'light',accent:'#16A36A',radius:'12px',density:'comfortable'}
 };
 function readSavedSettings(){
-  try{return {...defaultSettings,...JSON.parse(localStorage.getItem('mypronote-settings')||'{}')};}
+  try{return {...defaultSettings,...JSON.parse(localStorage.getItem('mypronote-settings-v2')||'{}')};}
   catch{return {...defaultSettings};}
 }
 let currentSettings = readSavedSettings();
@@ -34,13 +34,13 @@ function applySettings(settings){
 function saveSettings(){
   currentSettings={...currentSettings,theme:themeSelect.value,accent:root.style.getPropertyValue('--accent').trim()||'#3478F6',radius:radiusSelect.value,density:densitySelect.value};
   currentSettings.preset='';
-  try{localStorage.setItem('mypronote-settings',JSON.stringify(currentSettings));}catch{}
+  try{localStorage.setItem('mypronote-settings-v2',JSON.stringify(currentSettings));}catch{}
   applySettings(currentSettings);
 }
 function applyPreset(name){
   if(!presets[name])return;
   currentSettings={...currentSettings,...presets[name],preset:name};
-  try{localStorage.setItem('mypronote-settings',JSON.stringify(currentSettings));}catch{}
+  try{localStorage.setItem('mypronote-settings-v2',JSON.stringify(currentSettings));}catch{}
   applySettings(currentSettings);
 }
 applySettings(currentSettings);
