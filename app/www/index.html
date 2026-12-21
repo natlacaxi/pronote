@@ -1,8 +1,8 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>MyPronote</title><link rel="stylesheet" href="style.css"></head><body>
 <header><h1>MyPronote</h1><button id="refresh">Actualiser</button></header>
 <p id="status"></p>
-<section id="login" hidden><h2>Connecter Pronote</h2><p>Sur Pronote web, génère le QR code avec un code à 4 chiffres, puis photographie-le.</p>
-<input id="pin" inputmode="numeric" maxlength="4" placeholder="Code à 4 chiffres"><label class="btn">Photographier le QR code<input id="photo" type="file" accept="image/*" capture="environment" hidden></label></section>
+<section id="login" hidden><h2>Connecter Pronote</h2><p>Sur Pronote web, génère le QR code avec un code à 4 chiffres, puis fais une capture d’écran et choisis-la ici.</p>
+<input id="pin" inputmode="numeric" maxlength="4" placeholder="Code à 4 chiffres"><label class="btn">Choisir l’image du QR code<input id="photo" type="file" accept="image/*" hidden></label></section>
 <main id="list"></main>
 <section id="settings" hidden><h2>Couleurs</h2><div id="colors">
 <label>Fond<input type="color" data-c="bg"></label><label>Cartes<input type="color" data-c="card"></label><label>Texte<input type="color" data-c="text"></label><label>Texte discret<input type="color" data-c="muted"></label><label>Accent<input type="color" data-c="accent"></label></div>
