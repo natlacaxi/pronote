@@ -1,4 +1,5 @@
-import * as pn from 'pawnote';
+import './compat.js';
+import * as pn from '@blockshub/pawnote-lts';
 import { load, save } from './store.js';
 async function keep(info, deviceUUID) {
   await save('auth', { url: info.url, username: info.username, token: info.token, kind: info.kind, navigatorIdentifier: info.navigatorIdentifier, deviceUUID });

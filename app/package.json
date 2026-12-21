@@ -1,4 +1,4 @@
 {"name":"mypronote","version":"1.0.0","license":"GPL-3.0-or-later","private":true,
 "scripts":{"build":"esbuild src/main.js --bundle --outfile=www/app.js --target=es2020"},
-"dependencies":{"@capacitor/android":"6.2.0","@capacitor/core":"6.2.0","@capacitor/preferences":"6.0.3","jsqr":"1.4.0","pawnote":"1.4.0"},
+"dependencies":{"@capacitor/android":"6.2.0","@capacitor/core":"6.2.0","@capacitor/preferences":"6.0.3","jsqr":"1.4.0","@blockshub/pawnote-lts":"1.6.4"},
 "devDependencies":{"@capacitor/cli":"6.2.0","esbuild":"0.24.0"}}
