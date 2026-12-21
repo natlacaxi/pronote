@@ -1,0 +1,20 @@
+<section class="page" id="page-settings"><div class="page-heading"><p class="eyebrow">APPLICATION</p><h1>Paramètres</h1><p class="subheading">Personnalise ton expérience MyPronote.</p></div><div class="panel settings-panel"><div class="setting-row"><div><strong>Apparence</strong><p>Choisis ton thème d'affichage.</p></div><select id="themeSelect"><option value="light">Clair</option><option value="dark">Sombre</option><option value="system">Système</option></select></div>
+<div class="setting-row preset-row"><div><strong>Profils visuels</strong><p>Applique instantanément une ambiance prédéfinie.</p></div><div class="preset-options">
+<button class="preset-button" data-preset="night">Nuit</button><button class="preset-button" data-preset="minimal">Minimaliste</button><button class="preset-button" data-preset="apple">Bleu Apple</button><button class="preset-button" data-preset="school">Lycée</button>
+</div></div>
+<div class="setting-row theme-setting"><div><strong>Couleur principale</strong><p>Personnalise la couleur de MyPronote.</p></div><div class="color-options">
+<button class="color-choice" data-color="#3478F6" style="--swatch:#3478F6" aria-label="Bleu"></button>
+<button class="color-choice" data-color="#8B5CF6" style="--swatch:#8B5CF6" aria-label="Violet"></button>
+<button class="color-choice" data-color="#E5484D" style="--swatch:#E5484D" aria-label="Rouge"></button>
+<button class="color-choice" data-color="#16A36A" style="--swatch:#16A36A" aria-label="Vert"></button>
+<button class="color-choice" data-color="#E59B27" style="--swatch:#E59B27" aria-label="Orange"></button>
+<button class="color-choice" data-color="#EC4899" style="--swatch:#EC4899" aria-label="Rose"></button>
+<input type="color" id="customColor" value="#3478F6" aria-label="Couleur personnalisée">
+</div></div>
+<div class="setting-row"><div><strong>Forme des cartes</strong><p>Choisis le style des panneaux.</p></div><select id="radiusSelect"><option value="16px">Arrondies</option><option value="12px">Moyennes</option><option value="8px">Sobres</option></select></div>
+<div class="setting-row"><div><strong>Densité d'affichage</strong><p>Adapte l'espacement des contenus.</p></div><select id="densitySelect"><option value="comfortable">Confortable</option><option value="compact">Compacte</option></select></div>
+<div class="setting-row"><div><strong>Données personnelles locales</strong><p>Exporter ou restaurer tes notes, objectifs et favoris sur cet appareil.</p></div><div class="backup-actions"><button class="small-action" id="exportDataButton">Exporter</button><label class="small-action file-label" for="importDataInput">Importer</label><input id="importDataInput" type="file" accept="application/json,.json" hidden></div></div>
+<div class="setting-row"><div><strong>Données hors connexion</strong><p>Interface mise en cache + espace personnel enregistré dans IndexedDB. Les données Pronote ne sont pas encore synchronisées.</p></div><span class="state state-demo">Local actif</span></div>
+<div class="setting-row"><div><strong>Connexion ATRIUM / Pronote</strong><p>Serveur identifié, mais aucune authentification ni synchronisation réelle n'est active.</p></div><span class="state state-muted">Non connectée</span></div>
+<div class="setting-row"><div><strong>Version</strong><p>Prototype MyPronote — profils et espace local.</p></div><span class="tag">0.6.0</span></div></div></section>
+      

@@ -1,0 +1,28 @@
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:17px}
+.stat-card,.panel,.personal-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.stat-card{padding:19px 20px;min-height:135px}
+.stat-top{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--muted)}
+.stat-icon{width:27px;height:27px;border-radius:8px;display:grid;place-items:center;font-size:15px}
+.blue{background:#e8f1ff;color:#2878e5}
+.purple{background:#f0eaff;color:#8961db}
+.orange{background:#fff0df;color:#d88b31}
+.stat-value{font-size:30px;font-weight:700;letter-spacing:-1px;margin:13px 0 5px}
+.stat-value span{font-size:13px;color:var(--muted);font-weight:500;margin-left:3px}
+.text-value{font-size:20px;letter-spacing:-.5px}
+.stat-note{font-size:10px;color:var(--muted)}
+.content-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:16px}
+.panel{padding:20px}
+.panel-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}
+.panel-heading h2{font-size:15px;margin:0 0 5px;letter-spacing:-.3px}
+.panel-heading p{font-size:10px;color:var(--muted);margin:0}
+.text-button{border:0;background:transparent;color:var(--blue);font-size:11px;cursor:pointer}
+.task{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.date-tile{width:40px;height:43px;background:var(--bg);border-radius:9px;display:grid;place-content:center;text-align:center;flex-shrink:0}
+.date-tile b{font-size:16px}
+.date-tile small{font-size:8px;color:var(--muted);letter-spacing:.5px}
+.task-info{min-width:0;flex:1}
+.task-info strong,.connection-info strong{display:block;font-size:11px;font-weight:600}
+.task-info span,.connection-info span{display:block;font-size:9px;color:var(--muted);margin-top:5px}
+.tag{font-size:9px;color:var(--muted);background:var(--bg);padding:6px 8px;border-radius:20px;white-space:nowrap}
+.tag-blue{background:#eaf2ff;color:#2878e5}
+.tag-orange{background:#fff2df;color:#bd7a20}

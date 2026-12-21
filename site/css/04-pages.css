@@ -1,0 +1,9 @@
+.page{display:none;padding:37px 0 20px;animation:fade .2s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}
+.welcome-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+.eyebrow{font-size:10px;letter-spacing:1.5px;color:var(--muted);font-weight:700;margin:0 0 10px}
+.welcome-row h1,.page-heading h1{font-size:34px;letter-spacing:-1.3px;margin:0 0 7px;font-weight:700}
+.subheading{font-size:13px;color:var(--muted);margin:0}
+.primary-button{background:#1677e8;color:#fff;border:0;border-radius:10px;padding:11px 15px;font-size:12px;font-weight:600;cursor:pointer}
+.primary-button span{padding-left:12px}

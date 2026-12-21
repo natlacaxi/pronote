@@ -1,0 +1,22 @@
+/* MyPronote v0.5 — espace personnel local */
+.preset-options,.backup-actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.preset-button,.small-action,.file-label{border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:9px;padding:8px 11px;font-size:10px;font-weight:600;cursor:pointer}
+.preset-button.selected{background:var(--accent);border-color:var(--accent);color:white}
+.local-editor,.inline-form input,.stack-form input{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:10px;padding:11px;font:inherit;font-size:12px;outline:none}
+.local-editor{resize:vertical;min-height:145px;line-height:1.55;margin-top:15px}
+.local-editor:focus,.inline-form input:focus,.stack-form input:focus{border-color:var(--accent)}
+.editor-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:9px;font-size:9px;color:var(--muted)}
+.inline-form{display:flex;gap:7px;margin-top:15px}
+.inline-form input{min-width:0}
+.stack-form{display:grid;gap:8px;margin-top:15px}
+.local-list{list-style:none;padding:0;margin:13px 0 0}
+.local-list li{display:flex;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--line);font-size:11px;min-width:0}
+.local-list li>a{overflow-wrap:anywhere;color:var(--accent);flex:1}
+.check-line{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
+.check-line span{overflow-wrap:anywhere}
+.check-line .done{text-decoration:line-through;color:var(--muted)}
+.remove-local{border:0;background:transparent;color:var(--muted);font-size:18px;cursor:pointer;padding:0 5px}
+.local-notice{margin-top:18px}
+.file-label{display:inline-flex;align-items:center}
+.preset-row{align-items:flex-start}
+@media(max-width:700px){.preset-row{flex-direction:column}.preset-options{justify-content:flex-start}.backup-actions{justify-content:flex-start}.personal-card{min-width:0}}

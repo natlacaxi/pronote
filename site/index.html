@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f5f7">
+  <title>MyPronote — Espace scolaire</title>
+  <link rel="stylesheet" href="css/01-base.css">
+  <link rel="stylesheet" href="css/02-sidebar.css">
+  <link rel="stylesheet" href="css/03-topbar.css">
+  <link rel="stylesheet" href="css/04-pages.css">
+  <link rel="stylesheet" href="css/05-dashboard.css">
+  <link rel="stylesheet" href="css/06-connexions.css">
+  <link rel="stylesheet" href="css/07-vide.css">
+  <link rel="stylesheet" href="css/08-reglages.css">
+  <link rel="stylesheet" href="css/09-accent.css">
+  <link rel="stylesheet" href="css/10-espace.css">
+  <link rel="stylesheet" href="css/90-responsive.css">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><div class="brand-icon">M</div><div><strong>MyPronote</strong><small>ESPACE SCOLAIRE</small></div></div>
+      <div class="nav-label">ESPACE</div>
+      <nav>
+        <button class="nav-item active" data-page="home"><span>⌂</span> Vue d’ensemble</button>
+        <button class="nav-item" data-page="timetable"><span>▦</span> Emploi du temps</button>
+        <button class="nav-item" data-page="grades"><span>◷</span> Notes & moyennes</button>
+        <button class="nav-item" data-page="homework"><span>▤</span> Devoirs</button>
+      </nav>
+      <div class="nav-label personal-label">PERSONNEL</div>
+      <nav>
+        <button class="nav-item" data-page="personal"><span>✦</span> Mon espace</button>
+        <button class="nav-item" data-page="settings"><span>⚙</span> Paramètres</button>
+      </nav>
+      <div class="sidebar-bottom"><div class="avatar">A</div><div><strong>Mon profil</strong><small>Mode démonstration</small></div><span class="status-dot"></span></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuButton" aria-label="Ouvrir le menu">☰</button>
+        <div class="breadcrumb">Mon espace <span>/</span> <b id="pageName">Vue d’ensemble</b></div>
+        <div class="top-actions"><span class="offline-pill" id="offlineStatus">● En ligne</span><span class="demo-pill"><i></i> Démonstration</span><button class="icon-button" aria-label="Notifications">♧</button><div class="avatar small">A</div></div>
+      </header>
+
+      <section class="page active" id="page-home">
+        <div class="welcome-row"><div><p class="eyebrow" id="todayLabel">LUNDI 21 DÉCEMBRE</p><h1>Bonjour 👋</h1><p class="subheading">Voici ce qui se passe dans ton espace scolaire.</p></div><button class="primary-button" data-goto="timetable">Voir mon planning <span>→</span></button></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Moyenne générale</span><span class="stat-icon blue">↗</span></div><div class="stat-value">14,2<span>/20</span></div><div class="stat-note">Donnée fictive de démonstration</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Devoirs à venir</span><span class="stat-icon purple">▤</span></div><div class="stat-value">6</div><div class="stat-note">À compléter avec Pronote</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Prochain cours</span><span class="stat-icon orange">◷</span></div><div class="stat-value text-value">Mathématiques</div><div class="stat-note">Exemple — horaire non réel</div></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel"><div class="panel-heading"><div><h2>À venir</h2><p>Les prochaines échéances</p></div><button class="text-button" data-goto="homework">Tout voir →</button></div>
+            <div class="task"><div class="date-tile"><b>22</b><small>DÉC.</small></div><div class="task-info"><strong>Exercices — Suites numériques</strong><span>Mathématiques · Exemple</span></div><span class="tag tag-blue">À faire</span></div>
+            <div class="task"><div class="date-tile"><b>23</b><small>DÉC.</small></div><div class="task-info"><strong>Réviser le chapitre</strong><span>Physique-chimie · Exemple</span></div><span class="tag tag-orange">Important</span></div>
+            <div class="task"><div class="date-tile"><b>05</b><small>JAN.</small></div><div class="task-info"><strong>Lecture cursive</strong><span>Français · Exemple</span></div><span class="tag">À venir</span></div>
+          </article>
+          <article class="panel sync-panel"><div class="panel-heading"><div><h2>Mes connexions</h2><p>État des sources de données</p></div><span class="sync-symbol">⟳</span></div>
+            <div class="connection"><div class="connection-icon pronote">P</div><div class="connection-info"><strong>Pronote</strong><span>Pas encore connecté</span></div><span class="state state-muted">Inactif</span></div>
+            <div class="connection"><div class="connection-icon supa">S</div><div class="connection-info"><strong>Mon espace personnel</strong><span>Données locales de démonstration</span></div><span class="state state-demo">Démo</span></div>
+            <a class="portal-link" href="https://www.atrium-sud.fr" target="_blank" rel="noopener noreferrer">Ouvrir le portail officiel ATRIUM ↗</a>
+            <div class="sync-foot">La connexion et la synchronisation MyPronote restent à configurer. Connecte-toi uniquement sur le portail officiel.</div>
+          </article>
+        </div>
+        <div class="notice"><span>ⓘ</span><div><strong>Mode démonstration</strong><p>Les notes, devoirs et horaires affichés sont fictifs. Aucun compte Pronote n'est connecté.</p></div></div>
+      </section>
+
+      <section class="page" id="page-timetable"><div class="page-heading"><p class="eyebrow">ORGANISATION</p><h1>Emploi du temps</h1><p class="subheading">Ton planning hebdomadaire apparaîtra ici après connexion.</p></div><div class="empty-state"><div class="empty-icon">▦</div><h2>Ton planning t'attend</h2><p>Le calendrier est prêt à recevoir les cours synchronisés depuis Pronote.</p><span class="tag tag-blue">Connecteur à venir</span></div></section>
+      <section class="page" id="page-grades"><div class="page-heading"><p class="eyebrow">RÉSULTATS</p><h1>Notes & moyennes</h1><p class="subheading">Retrouve tes évaluations et suis ta progression.</p></div><div class="empty-state"><div class="empty-icon">◷</div><h2>Aucune note synchronisée</h2><p>Les notes réelles seront importées après la mise en place de la connexion sécurisée.</p><span class="tag tag-blue">Connecteur à venir</span></div></section>
+      <section class="page" id="page-homework"><div class="page-heading"><p class="eyebrow">TRAVAIL</p><h1>Cahier de textes</h1><p class="subheading">Tes devoirs et échéances au même endroit.</p></div><div class="empty-state"><div class="empty-icon">▤</div><h2>Ton cahier de textes apparaîtra ici</h2><p>Les devoirs seront récupérés depuis Pronote et pourront être complétés par tes notes personnelles.</p><span class="tag tag-blue">Connecteur à venir</span></div></section>
+      <section class="page" id="page-personal">
+        <div class="page-heading"><p class="eyebrow">ESPACE PRIVÉ</p><h1>Mon espace</h1><p class="subheading">Tes outils personnels, indépendants de Pronote. Tout est enregistré sur cet appareil.</p></div>
+        <div class="personal-grid">
+          <article class="personal-card"><span>✎</span><h2>Mes notes personnelles</h2><p>Garde une trace de tes cours, idées et rappels.</p><textarea id="personalNotes" class="local-editor" rows="7" placeholder="Écris tes notes ici…"></textarea><div class="editor-footer"><span id="notesSaveState">Enregistrement local automatique</span><button class="small-action" id="clearNotesButton">Effacer</button></div></article>
+          <article class="personal-card"><span>✓</span><h2>Mes objectifs</h2><p>Ajoute tes objectifs et coche-les quand ils sont terminés.</p><form id="goalForm" class="inline-form"><input id="goalInput" maxlength="120" placeholder="Ex. Réviser la physique" required><button class="small-action" type="submit">Ajouter</button></form><ul id="goalList" class="local-list"></ul></article>
+          <article class="personal-card"><span>☆</span><h2>Mes favoris</h2><p>Enregistre des liens utiles pour les retrouver rapidement.</p><form id="favoriteForm" class="stack-form"><input id="favoriteTitle" maxlength="80" placeholder="Nom du favori" required><input id="favoriteUrl" type="url" placeholder="https://…" required><button class="small-action" type="submit">Ajouter un favori</button></form><ul id="favoriteList" class="local-list"></ul></article>
+        </div>
+        <div class="notice local-notice"><span>⌁</span><div><strong>Stockage sur cet appareil</strong><p>Ces éléments personnels sont conservés dans le navigateur grâce à IndexedDB. Ils ne sont pas envoyés à Pronote ni à un serveur.</p></div></div>
+      </section>
+      <section class="page" id="page-settings"><div class="page-heading"><p class="eyebrow">APPLICATION</p><h1>Paramètres</h1><p class="subheading">Personnalise ton expérience MyPronote.</p></div><div class="panel settings-panel"><div class="setting-row"><div><strong>Apparence</strong><p>Choisis ton thème d'affichage.</p></div><select id="themeSelect"><option value="light">Clair</option><option value="dark">Sombre</option><option value="system">Système</option></select></div>
+<div class="setting-row preset-row"><div><strong>Profils visuels</strong><p>Applique instantanément une ambiance prédéfinie.</p></div><div class="preset-options">
+<button class="preset-button" data-preset="night">Nuit</button><button class="preset-button" data-preset="minimal">Minimaliste</button><button class="preset-button" data-preset="apple">Bleu Apple</button><button class="preset-button" data-preset="school">Lycée</button>
+</div></div>
+<div class="setting-row theme-setting"><div><strong>Couleur principale</strong><p>Personnalise la couleur de MyPronote.</p></div><div class="color-options">
+<button class="color-choice" data-color="#3478F6" style="--swatch:#3478F6" aria-label="Bleu"></button>
+<button class="color-choice" data-color="#8B5CF6" style="--swatch:#8B5CF6" aria-label="Violet"></button>
+<button class="color-choice" data-color="#E5484D" style="--swatch:#E5484D" aria-label="Rouge"></button>
+<button class="color-choice" data-color="#16A36A" style="--swatch:#16A36A" aria-label="Vert"></button>
+<button class="color-choice" data-color="#E59B27" style="--swatch:#E59B27" aria-label="Orange"></button>
+<button class="color-choice" data-color="#EC4899" style="--swatch:#EC4899" aria-label="Rose"></button>
+<input type="color" id="customColor" value="#3478F6" aria-label="Couleur personnalisée">
+</div></div>
+<div class="setting-row"><div><strong>Forme des cartes</strong><p>Choisis le style des panneaux.</p></div><select id="radiusSelect"><option value="16px">Arrondies</option><option value="12px">Moyennes</option><option value="8px">Sobres</option></select></div>
+<div class="setting-row"><div><strong>Densité d'affichage</strong><p>Adapte l'espacement des contenus.</p></div><select id="densitySelect"><option value="comfortable">Confortable</option><option value="compact">Compacte</option></select></div>
+<div class="setting-row"><div><strong>Données personnelles locales</strong><p>Exporter ou restaurer tes notes, objectifs et favoris sur cet appareil.</p></div><div class="backup-actions"><button class="small-action" id="exportDataButton">Exporter</button><label class="small-action file-label" for="importDataInput">Importer</label><input id="importDataInput" type="file" accept="application/json,.json" hidden></div></div>
+<div class="setting-row"><div><strong>Données hors connexion</strong><p>Interface mise en cache + espace personnel enregistré dans IndexedDB. Les données Pronote ne sont pas encore synchronisées.</p></div><span class="state state-demo">Local actif</span></div>
+<div class="setting-row"><div><strong>Connexion ATRIUM / Pronote</strong><p>Serveur identifié, mais aucune authentification ni synchronisation réelle n'est active.</p></div><span class="state state-muted">Non connectée</span></div>
+<div class="setting-row"><div><strong>Version</strong><p>Prototype MyPronote — profils et espace local.</p></div><span class="tag">0.6.0</span></div></div></section>
+      <footer>MyPronote <span>·</span> Projet personnel indépendant</footer>
+    </main>
+  </div>
+  <div class="backdrop"></div>
+  <nav class="bottom-nav"><button data-tab="home">Accueil</button><button data-tab="timetable">Planning</button><button data-tab="grades">Notes</button><button data-tab="homework">Devoirs</button><button data-tab="settings">Réglages</button></nav>
+  <script src="js/01-navigation.js"></script>
+  <script src="js/02-reglages.js"></script>
+  <script src="js/03-date.js"></script>
+  <script src="js/04-reseau.js"></script>
+  <script src="js/05-db.js"></script>
+  <script src="js/06-rendu.js"></script>
+  <script src="js/07-notes.js"></script>
+  <script src="js/08-objectifs.js"></script>
+  <script src="js/09-favoris.js"></script>
+  <script src="js/10-sauvegarde.js"></script>
+  <script src="js/11-pwa.js"></script>
+  <script src="js/20-mobile.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+.page-heading{margin-bottom:26px}
+.empty-state{min-height:290px;background:var(--surface);border:1px solid var(--line);border-radius:17px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px}
+.empty-icon{width:55px;height:55px;border-radius:17px;background:var(--bg);display:grid;place-items:center;font-size:25px;color:var(--muted);margin-bottom:15px}
+.empty-state h2{font-size:17px;margin:0 0 8px}
+.empty-state p{font-size:12px;color:var(--muted);max-width:370px;line-height:1.6;margin:0 0 16px}
+.personal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.personal-card{padding:22px}
+.personal-card>span{font-size:23px;color:var(--blue)}
+.personal-card h2{font-size:15px;margin:15px 0 6px}
+.personal-card p,.setting-row p{font-size:11px;color:var(--muted);margin:0;line-height:1.5}

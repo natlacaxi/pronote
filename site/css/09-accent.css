@@ -1,0 +1,16 @@
+.portal-link{display:inline-block;margin-top:12px;color:var(--blue);font-size:11px;font-weight:600;text-decoration:none}
+.portal-link:hover{text-decoration:underline}
+:root{--accent:#3478F6;--card-radius:16px}
+.primary-button{background:var(--accent)}
+.nav-item:hover,.nav-item.active{background:color-mix(in srgb,var(--accent) 10%,transparent);color:var(--accent)}
+.text-button{color:var(--accent)}
+.color-options{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.color-choice{width:22px;height:22px;border:0;border-radius:50%;background:var(--swatch);cursor:pointer;outline:2px solid transparent;outline-offset:2px}
+.color-choice.selected{outline-color:var(--text)}
+#customColor{width:25px;height:25px;border:0;padding:0;background:transparent;cursor:pointer}
+.stat-card,.panel,.personal-card{border-radius:var(--card-radius)}
+.offline-pill{font-size:10px;color:#269b62;background:#e8f6ef;border-radius:20px;padding:7px 9px}
+.offline-pill.offline{color:#a66b12;background:#fff3d9}
+body.compact .stat-card{padding:13px 15px;min-height:118px}
+body.compact .panel{padding:15px}
+body.compact .task{padding:8px 0}

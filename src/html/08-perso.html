@@ -1,0 +1,10 @@
+<section class="page" id="page-personal">
+        <div class="page-heading"><p class="eyebrow">ESPACE PRIVÉ</p><h1>Mon espace</h1><p class="subheading">Tes outils personnels, indépendants de Pronote. Tout est enregistré sur cet appareil.</p></div>
+        <div class="personal-grid">
+          <article class="personal-card"><span>✎</span><h2>Mes notes personnelles</h2><p>Garde une trace de tes cours, idées et rappels.</p><textarea id="personalNotes" class="local-editor" rows="7" placeholder="Écris tes notes ici…"></textarea><div class="editor-footer"><span id="notesSaveState">Enregistrement local automatique</span><button class="small-action" id="clearNotesButton">Effacer</button></div></article>
+          <article class="personal-card"><span>✓</span><h2>Mes objectifs</h2><p>Ajoute tes objectifs et coche-les quand ils sont terminés.</p><form id="goalForm" class="inline-form"><input id="goalInput" maxlength="120" placeholder="Ex. Réviser la physique" required><button class="small-action" type="submit">Ajouter</button></form><ul id="goalList" class="local-list"></ul></article>
+          <article class="personal-card"><span>☆</span><h2>Mes favoris</h2><p>Enregistre des liens utiles pour les retrouver rapidement.</p><form id="favoriteForm" class="stack-form"><input id="favoriteTitle" maxlength="80" placeholder="Nom du favori" required><input id="favoriteUrl" type="url" placeholder="https://…" required><button class="small-action" type="submit">Ajouter un favori</button></form><ul id="favoriteList" class="local-list"></ul></article>
+        </div>
+        <div class="notice local-notice"><span>⌁</span><div><strong>Stockage sur cet appareil</strong><p>Ces éléments personnels sont conservés dans le navigateur grâce à IndexedDB. Ils ne sont pas envoyés à Pronote ni à un serveur.</p></div></div>
+      </section>
+      

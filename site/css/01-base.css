@@ -1,0 +1,6 @@
+:root{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;color:#1d1d1f;background:#f5f5f7;font-synthesis:none;--bg:#f5f5f7;--surface:#fff;--text:#1d1d1f;--muted:#86868b;--line:#e8e8ed;--blue:#2878e5;--shadow:0 8px 30px rgba(0,0,0,.035)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text)}
+body.dark{--bg:#111216;--surface:#1c1d22;--text:#f5f5f7;--muted:#a1a1aa;--line:#303139;--shadow:0 8px 30px rgba(0,0,0,.15)}
+button,select{font:inherit}
+.app-shell{min-height:100vh}
