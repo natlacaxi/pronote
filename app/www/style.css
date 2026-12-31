@@ -1,11 +1,25 @@
-body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--text);padding:env(safe-area-inset-top) 16px 90px}
-header{display:flex;justify-content:space-between;align-items:center}
-h2{font-size:15px;color:var(--muted);margin:22px 0 8px}h2::first-letter{text-transform:uppercase}
-article{display:flex;justify-content:space-between;gap:12px;background:var(--card);border-radius:14px;padding:14px;margin-bottom:8px}
-article p{margin:4px 0 0;color:var(--muted);font-size:14px}article span{color:var(--accent);white-space:nowrap}
-button,.btn{background:var(--card);color:var(--accent);border:0;border-radius:12px;padding:12px 16px;font-size:15px}
-input[inputmode]{display:block;margin-bottom:12px;padding:12px;font-size:18px;border-radius:12px;border:1px solid var(--muted);background:var(--card);color:var(--text)}
-#colors label{display:flex;justify-content:space-between;padding:10px 0}
-nav{position:fixed;inset:auto 0 0;display:flex;background:var(--card);padding-bottom:env(safe-area-inset-bottom)}
-nav button{flex:1;color:var(--muted)}nav .on{color:var(--accent)}
+:root{--bg:#000;--card:#1c1c1e;--text:#f5f5f7;--muted:#98989f;--accent:#0a84ff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,"SF Pro Text",Roboto,system-ui,sans-serif;background:var(--bg);color:var(--text);padding:calc(14px + env(safe-area-inset-top)) 16px calc(96px + env(safe-area-inset-bottom))}
+header{display:flex;justify-content:space-between;align-items:center;margin:6px 0 4px}
+h1{font-size:34px;margin:0;letter-spacing:-.5px}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin:22px 4px 8px;font-weight:600}
+#status{color:var(--muted);font-size:13px;margin:4px}
+.card{background:var(--card);border-radius:16px;overflow:hidden}.pad{padding:16px}
+.row{display:flex;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid #ffffff14}.row:last-child{border:0}
+.row i{width:10px;height:10px;border-radius:50%;flex:none}.info{flex:1;min-width:0}
+.info strong{font-weight:600;font-size:16px}.info p{margin:3px 0 0;color:var(--muted);font-size:14px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.row span{color:var(--accent);font-size:14px;white-space:nowrap}.row span.bad{color:#ff453a}
+.empty{color:var(--muted);text-align:center;padding:30px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{padding:16px 8px;text-align:center}.stat b{font-size:28px;display:block;color:var(--accent)}.stat small{color:var(--muted)}
+button,.btn{display:block;width:100%;background:var(--card);color:var(--accent);border:0;border-radius:14px;padding:15px;font-size:16px;font-weight:600;text-align:center;margin-top:10px}
+header button{width:auto;margin:0;padding:8px 14px;font-size:20px;border-radius:50%}
+.primary{background:var(--accent);color:#fff}.danger{color:#ff453a}.gap{margin-top:16px}
+#login .card{margin-top:20px}#login p{color:var(--muted)}
+input[inputmode]{width:100%;padding:14px;font-size:20px;text-align:center;letter-spacing:6px;border-radius:12px;border:0;background:#ffffff14;color:var(--text);margin:6px 0 4px}
+#colors label{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #ffffff14}#colors label:last-child{border:0}
+#cam{position:fixed;inset:0;background:#000;z-index:9;padding:env(safe-area-inset-top) 16px 20px}#cam video{width:100%;height:calc(100% - 80px);object-fit:cover;border-radius:20px}
+nav{position:fixed;inset:auto 0 0;display:flex;background:color-mix(in srgb,var(--card) 85%,transparent);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid #ffffff14;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+nav button{flex:1;background:none;margin:0;padding:6px 0;font-size:10px;font-weight:500;color:var(--muted);border-radius:0}nav .on{color:var(--accent)}
+nav svg{display:block;margin:0 auto 3px;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 [hidden]{display:none!important}

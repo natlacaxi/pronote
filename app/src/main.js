@@ -1,14 +1,16 @@
 import { connectQR, reconnect, fetchAll } from './pronote.js';
 import { readQR } from './qr.js';
-import { render } from './ui.js';
+import { render, home } from './ui.js';
+import { scanCamera } from './scan.js';
 import { load, save, wipe } from './store.js';
 import { initTheme } from './theme.js';
 const $ = id => document.getElementById(id);
-let data = {}, tab = 'cours';
+let data = {}, tab = 'accueil', stopScan = null;
 const show = () => {
   const settings = tab === 'reglages';
   $('settings').hidden = !settings; $('list').hidden = settings;
-  if (!settings) render($('list'), data[tab]);
+  if (!settings) (tab === 'accueil' ? home($('list'), data) : render($('list'), data[tab]));
+  $('title').textContent = { accueil: 'Aujourd’hui', cours: 'Cours', devoirs: 'Devoirs', notes: 'Notes', reglages: 'Réglages' }[tab];
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
 };
 async function run(job) {
@@ -25,10 +27,16 @@ async function run(job) {
 }
 $('photo').onchange = e => run(async () => {
   const file = e.target.files[0]; e.target.value = '';
-  if (!/^\d{4}$/.test($('pin').value)) throw new Error('Saisis d’abord le code à 4 chiffres.');
-  return connectQR(await readQR(file), $('pin').value);
+  if (!file) return null;
+  const p = pin(); return connectQR(await readQR(file), p);
 });
-document.querySelector('nav').onclick = e => { if (e.target.dataset.t) { tab = e.target.dataset.t; show(); } };
+document.querySelector('nav').onclick = e => { const b = e.target.closest('button'); if (b) { tab = b.dataset.t; show(); } };
+const pin = () => { if (!/^\d{4}$/.test($('pin').value)) throw new Error('Saisis d’abord le code à 4 chiffres.'); return $('pin').value; };
+$('scan').onclick = () => run(async () => {
+  const p = pin(); $('cam').hidden = false; stopScan = { aborted: false };
+  try { return await connectQR(await scanCamera($('video'), stopScan), p); } finally { $('cam').hidden = true; }
+});
+$('cancel').onclick = () => { if (stopScan) stopScan.aborted = true; };
 $('refresh').onclick = () => run(reconnect);
 $('logout').onclick = async () => { await wipe(); location.reload(); };
 initTheme($('colors'), $('reset'));

@@ -1,11 +1,19 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>MyPronote</title><link rel="stylesheet" href="style.css"></head><body>
-<header><h1>MyPronote</h1><button id="refresh">Actualiser</button></header>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#000000"><title>MyPronote</title><link rel="stylesheet" href="style.css"></head><body>
+<header><h1 id="title">Aujourd’hui</h1><button id="refresh" aria-label="Actualiser">↻</button></header>
 <p id="status"></p>
-<section id="login" hidden><h2>Connecter Pronote</h2><p>Sur Pronote web, génère le QR code avec un code à 4 chiffres, puis fais une capture d’écran et choisis-la ici.</p>
-<input id="pin" inputmode="numeric" maxlength="4" placeholder="Code à 4 chiffres"><label class="btn">Choisir l’image du QR code<input id="photo" type="file" accept="image/*" hidden></label></section>
+<section id="login" hidden><div class="card pad"><h2>Connecte ton Pronote</h2><p>Sur Pronote web, touche l’icône QR code, choisis un code à 4 chiffres, puis :</p>
+<input id="pin" inputmode="numeric" maxlength="4" placeholder="Code à 4 chiffres" autocomplete="off">
+<button class="primary" id="scan">Scanner avec la caméra</button>
+<label class="btn">Importer une capture d’écran<input id="photo" type="file" accept="image/*" hidden></label></div></section>
+<div id="cam" hidden><video id="video" playsinline muted></video><button id="cancel" class="primary">Annuler</button></div>
 <main id="list"></main>
-<section id="settings" hidden><h2>Couleurs</h2><div id="colors">
+<section id="settings" hidden><h2>Couleurs</h2><div class="card pad" id="colors">
 <label>Fond<input type="color" data-c="bg"></label><label>Cartes<input type="color" data-c="card"></label><label>Texte<input type="color" data-c="text"></label><label>Texte discret<input type="color" data-c="muted"></label><label>Accent<input type="color" data-c="accent"></label></div>
-<button id="reset">Réinitialiser les couleurs</button> <button id="logout">Se déconnecter</button></section>
-<nav><button data-t="cours">Cours</button><button data-t="devoirs">Devoirs</button><button data-t="notes">Notes</button><button data-t="reglages">Réglages</button></nav>
+<div class="gap"><button id="reset">Réinitialiser les couleurs</button><button id="logout" class="danger">Se déconnecter</button></div></section>
+<nav>
+<button data-t="accueil" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Aujourd’hui</button>
+<button data-t="cours"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 8h8M8 12h8M8 16h5" /></svg>Cours</button>
+<button data-t="devoirs"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>Devoirs</button>
+<button data-t="notes"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Notes</button>
+<button data-t="reglages"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>Réglages</button></nav>
 <script src="app.js"></script></body></html>
