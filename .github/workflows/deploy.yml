@@ -1,4 +1,4 @@
-name: Dézipper et construire l’APK
+name: Dézipper, compiler l'APK et publier
 
 on:
   push:
@@ -8,8 +8,12 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: apk
+  cancel-in-progress: false
+
 jobs:
-  deploy:
+  apk:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -26,11 +30,9 @@ jobs:
           done
           ls -la
 
-      - name: Ignorer les fichiers générés
-        run: printf 'app/node_modules/\napp/android/\napp/www/app.js\n' > .gitignore
-
-      - name: Commit
+      - name: Commit des sources
         run: |
+          printf 'node_modules/\nandroid/\nwww/app.js\n' > app/.gitignore
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
@@ -43,15 +45,37 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - name: Construire l'APK
+
+      - name: Signature fixe (permet les mises à jour sans désinstaller)
+        run: |
+          mkdir -p ~/.android
+          cp app/keystore/debug.keystore ~/.android/debug.keystore
+
+      - name: Préparer le projet Android
         working-directory: app
         run: |
           npm install
           npm run build
           npx cap add android
+          sed -i 's#<application#<uses-permission android:name="android.permission.CAMERA" />\n    <application#' android/app/src/main/AndroidManifest.xml
+          npx @capacitor/assets@3.0.5 generate --android || echo "Icônes par défaut conservées"
           npx cap sync android
-          cd android && ./gradlew assembleDebug
-      - uses: actions/upload-artifact@v4
+
+      - name: Compiler avec Gradle
+        working-directory: app/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk ../../MyPronote.apk
+
+      - name: Publier dans les Releases
+        uses: softprops/action-gh-release@v2
         with:
-          name: MyPronote-apk
-          path: app/android/app/build/outputs/apk/debug/app-debug.apk
+          tag_name: build-${{ github.run_number }}
+          name: MyPronote build ${{ github.run_number }}
+          files: MyPronote.apk
+          make_latest: true
+
+      - name: Lien direct
+        run: |
+          echo "Téléchargement : https://github.com/${{ github.repository }}/releases/latest/download/MyPronote.apk" | tee -a "$GITHUB_STEP_SUMMARY"
